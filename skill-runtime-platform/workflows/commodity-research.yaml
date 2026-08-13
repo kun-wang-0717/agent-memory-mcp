@@ -1,0 +1,35 @@
+workflow_id: commodity-research
+schema_version: v1
+metadata:
+  name: 商品期货研究
+  agent_type: research-agent
+  risk_level: HIGH
+trigger:
+  intent:
+    - 商品研究
+    - 多空博弈
+    - 持仓分析
+    - 商品期货深度
+steps:
+  - id: hotspot_scan
+    skill: futures-hot-commodity-hunter
+    required: true
+    purpose: 扫描热点品种、识别龙头合约与主力席位
+  - id: position_panorama
+    skill: commodity-long-short-panorama
+    required: true
+    purpose: 基于交易所持仓数据做多空博弈全景分析
+  - id: market_analysis
+    skill: futures-market-analysis
+    required: true
+    purpose: 全板块机会扫描 + 高机会品种技术面三层分析
+  - id: report_generation
+    skill: financial-report-writing
+    required: true
+    purpose: 按报告规范输出最终研究报告
+quality_gate:
+  metric: Data Quality Score
+  threshold: 90
+failure_policy: stop
+failure_handling:
+  data_quality_fail: stop

@@ -1,0 +1,13 @@
+skill_id: usr-test-valid
+name: test-valid
+version: v1
+description: fixture
+category: general
+source_type: user-created
+invocation:
+  strategy: manual_only
+  disable_model_invocation: true
+context_mode: manual_only
+estimated_tokens: 100
+lifecycle:
+  status: Experimental

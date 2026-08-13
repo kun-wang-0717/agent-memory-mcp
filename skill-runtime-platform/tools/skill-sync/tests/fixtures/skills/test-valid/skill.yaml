@@ -1,0 +1,36 @@
+schema_version: 1.0
+manifest_version: v1
+name: test-valid
+skill_id: usr-test-valid
+version: 1.0.0
+description: fixture
+owner: user_created
+category: general
+type: knowledge
+tier: utility
+invocation:
+  mode: manual
+  disable_model_invocation: true
+context:
+  strategy: manual_only
+  estimated_tokens: 500
+  context_cost: small
+  token_budget:
+    total_estimated: 500
+    default_context_cost: 0
+    priority: low
+dependencies:
+  skills: []
+  tools: []
+  mcp: []
+agents:
+  supported: [codex]
+  limitations: ""
+lifecycle:
+  status: experimental
+refactor:
+  status: none
+  actions: []
+quality:
+  review_status: reviewed
+  test_status: none

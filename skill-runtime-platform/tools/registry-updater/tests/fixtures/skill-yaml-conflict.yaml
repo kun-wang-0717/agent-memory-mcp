@@ -1,0 +1,35 @@
+schema_version: 1.0
+name: etf-trading-analyst
+skill_id: usr-fin-etf-analyst
+version: 1.0.0
+description: 冲突检测夹具
+owner: user_created
+category: finance
+type: workflow
+tier: domain
+invocation:
+  mode: manual
+  disable_model_invocation: true
+context:
+  strategy: always_available
+  estimated_tokens: 20000
+  context_cost: large
+  token_budget:
+    total_estimated: 20000
+    default_context_cost: 20000
+    priority: medium
+dependencies:
+  skills: [ftshare-mcp-tool-usage, financial-data-validation]
+  tools: [python]
+  mcp: [FTShare]
+agents:
+  supported: [codex]
+  limitations: ""
+lifecycle:
+  status: experimental
+refactor:
+  status: none
+  actions: []
+quality:
+  review_status: unreviewed
+  test_status: none

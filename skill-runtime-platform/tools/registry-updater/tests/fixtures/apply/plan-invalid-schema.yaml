@@ -1,0 +1,15 @@
+summary:
+  skills: 1
+  changes: 1
+  manual_review: 0
+  validation: FAIL
+skills:
+  - skill_id: etf-trading-analyst
+    changes:
+      - field: quality_gate.status
+        old: null
+        new: WARN
+    manual_review: []
+    validation:
+      status: FAIL
+      errors: ["risk_level 非法"]

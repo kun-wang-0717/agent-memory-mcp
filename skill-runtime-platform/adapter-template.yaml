@@ -1,0 +1,38 @@
+# Agent Adapter 模板（adapter-template.yaml）
+# 每个 Agent 一份：adapters/codex.yaml、claude.yaml、qoder.yaml、kun.yaml、generic.yaml
+# 状态值：supported | partial | unsupported | unknown（unknown = 未验证，禁止推测）
+
+adapter_schema_version: 1.0
+
+agent:
+  name: <agent_name>            # codex | claude | qoder | kun | generic
+  version: "0.1"                # Adapter 版本
+
+skill_runtime:
+  skill_root: <agent 全局技能目录>      # 如 ~/.codex/skills
+  additional_roots: []                # 如 ~/.agents/skills、项目级 .claude/skills
+  skill_format: "SKILL.md + YAML frontmatter"
+  supported_files:
+    - SKILL.md
+    - README.md
+    - references
+    - scripts
+    - tests
+
+metadata_support:
+  skill.yaml: adapter_only       # native | adapter_only | unsupported
+  SKILL.md: native               # native | adapter_only | unsupported
+  README.md: ignored             # native | ignored | adapter_only
+
+invocation_support:
+  automatic: supported           # supported | partial | unsupported | unknown
+  manual: supported
+  disabled: unknown              # disable_model_invocation 支持情况
+
+context_support:
+  metadata_only: supported
+  progressive_loading: supported # references 按需加载
+  full_loading: supported
+
+limitations:
+  - "<该 Agent 不支持或未验证的能力；示例：disable-model-invocation 未验证，manual Skill 需降级为 description 措辞控制>"

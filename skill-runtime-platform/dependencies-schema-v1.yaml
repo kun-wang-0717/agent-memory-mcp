@@ -1,0 +1,80 @@
+# Dependencies Schema v1（正式化）
+#
+# 目的：将 registry.yaml 中 v1.1 扁平 dependencies 数组升级为结构化依赖。
+# 兼容性：registry.yaml 旧字段保留（registry-schema v1.2 仍为 {skills,tools,mcp} 字符串数组，
+#         且 baseline-guard 将 dependencies 列为 BLOCKED 人工字段），
+#         结构化依赖存放于 dependencies-registry.yaml（sidecar），由 dependencies-validator 校验。
+
+schema_version: v1
+
+categories:
+  skills:
+    description: User Skill 依赖（含技能产物）
+    fields:
+      id: string
+      purpose: enum(purpose)
+      required: boolean
+      failure_policy: enum(failure_policy)
+      gate:
+        metric: string
+        threshold: number
+  tools:
+    description: 本地工具 / 运行时 / 库
+    fields:
+      id: string
+      purpose: enum(purpose)
+  mcp:
+    description: MCP 服务
+    fields:
+      id: string
+      required: boolean
+  external:
+    description: 外部数据源 / API / 输入文件 / 后端服务 / 知识参考
+    fields:
+      id: string
+      purpose: enum(purpose)
+
+enums:
+  purpose:
+    - data_acquisition
+    - data_processing
+    - quality_gate
+    - output_standardization
+    - market_data
+    - cross_validation
+    - reference
+    - runtime
+    - artifact_input
+    - upstream_skill
+  failure_policy:
+    - block
+    - warn
+    - skip
+
+compat:
+  registry_v1_1_array: "保留（只读兼容，不删除）"
+  registry_schema_v1_2:
+    structure:
+      skills: [string]
+      tools: [string]
+      mcp: [string]
+    note: registry 记录保持旧格式，直到 registry-schema v1.3 批准后批量迁移
+
+validation_rules:
+  D1: schema 合法（类别、字段、枚举）
+  D2: skill 引用存在（skills[].id 必须存在于 registry 或已知 Skill 集）
+  D3: required 字段有效（boolean）
+  D4: failure_policy 有效（block / warn / skip）
+  D5: workflow 依赖可解析（workflow-registry 中 skill step 可解析到 dependencies-registry 或 registry）
+
+storage:
+  file: dependencies-registry.yaml
+  format:
+    version: v1
+    skills:
+      <skill_id>:
+        dependencies:
+          skills: []
+          tools: []
+          mcp: []
+          external: []

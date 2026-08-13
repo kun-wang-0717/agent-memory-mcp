@@ -1,0 +1,34 @@
+user_skills:
+  - name: skill-valid
+    skill_id: usr-adapter-valid
+    category: general
+    skill_type: knowledge
+    tier: utility
+    source: user-created
+    current_path: C:\valid
+    description: valid
+    dependencies: {skills: [], tools: [], mcp: []}
+    invocation: {mode: manual, recommended_invocation: manual}
+    context_strategy: manual_only
+    agent_compatibility: codex
+    upstream: {}
+    duplicates: []
+    refactor_plan: []
+    manifest: {status: validated, version: v1}
+    quality_gate:
+      status: WARN
+      risk_level: LOW
+      checked_by: skill-check-cli-v1.1.0
+      checked_at: "2026-08-06T00:00:00Z"
+      checks:
+        C1: {status: PASS}
+        C2: {status: PASS}
+        C3: {status: PASS}
+        C4: {status: PASS}
+        C5: {status: WARN}
+        C6: {status: PASS}
+      warnings: []
+      recommendations: []
+    token_budget: {estimated_tokens: 500, estimation_method: cjk-weighted, default_context_cost: 0, context_mode: manual_only}
+    lifecycle: {status: Experimental}
+    review: {last_reviewed: "2026-08-06", reviewer: "registry-review-workflow-v1", review_status: reviewed}

@@ -1,0 +1,44 @@
+generated_at: "2026-08-06T07:00:00Z"
+tool_version: "1.0.0"
+dry_run: true
+inputs:
+  registry: registry-fixture.yaml
+  check: check-fixture.json
+summary:
+  skills: 1
+  changes: 4
+  manual_review: 0
+  validation: PASS
+skills:
+  - skill_id: etf-trading-analyst
+    changes:
+      - field: manifest.status
+        old: migrated
+        new: validated
+        source: skill-check
+        reason: skill-check > registry old
+      - field: quality_gate.risk_level
+        old: null
+        new: MEDIUM
+        source: skill-check
+        reason: skill-check > registry old
+      - field: quality_gate.checks
+        old: null
+        new:
+          C1: {status: PASS}
+          C2: {status: PASS}
+          C3: {status: PASS}
+          C4: {status: PASS}
+          C5: {status: WARN}
+          C6: {status: PASS}
+        source: skill-check
+        reason: skill-check > registry old
+      - field: token_budget.estimation_method
+        old: null
+        new: cjk-weighted
+        source: skill-check
+        reason: skill-check > registry old
+    manual_review: []
+    validation:
+      status: PASS
+      errors: []

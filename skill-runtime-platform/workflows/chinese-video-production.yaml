@@ -1,0 +1,28 @@
+workflow_id: chinese-video-production
+schema_version: v1
+metadata:
+  name: 中文教学视频制作
+  agent_type: media-agent
+  risk_level: LOW
+trigger:
+  intent:
+    - 中文教学视频
+    - 字幕处理
+    - 拼音标注
+    - 双语字幕
+    - 视频制作
+steps:
+  - id: subtitle_processing
+    skill: smart-subtitle-processor
+    required: true
+    purpose: SRT 校验、拼音标注、双语字幕生成
+  - id: final_check_render
+    skill: final-video-checker
+    required: true
+    purpose: 三层字幕对齐校验 + 快速预览帧 + 最终 MP4 渲染
+quality_gate:
+  metric: subtitle_cue_completeness
+  threshold: 100
+failure_policy: stop
+failure_handling:
+  cue_missing: stop

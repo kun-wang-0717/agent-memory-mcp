@@ -1,0 +1,15 @@
+adapter_version: v1
+skill_id: usr-general-summarize
+agent_type: utility-agent
+adapter_mode: manual
+enabled: true
+approval_required: true
+deployment_status: approved
+risk_level: LOW
+source: registry
+created_from: skill-agent-map-v1
+approval:
+  status: approved
+  reviewer: batch-enable-v1
+  approved_at: '2026-08-06'
+  reason: 18 skills initial adapter deployment

@@ -1,0 +1,25 @@
+{
+  "name": "dependencies-validator",
+  "version": "2.0.0",
+  "description": "Dependencies Validator v2（dependencies-schema-v2）：D1 schema / D2 skill 引用 / D3 required / D4 failure_policy / D5 workflow 依赖可解析 / D6 code.scripts 路径相对且存在 / D7 code.external_code version pin",
+  "type": "module",
+  "bin": {
+    "dependencies-validator": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

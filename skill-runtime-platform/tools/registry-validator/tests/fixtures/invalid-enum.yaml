@@ -1,0 +1,35 @@
+meta:
+  version: v1.2
+user_skills:
+  - name: bad-enum
+    skill_id: usr-general-bad-enum
+    category: general
+    skill_type: knowledge
+    tier: utility
+    source: user-created
+    description: 非法枚举
+    dependencies: {skills: [], tools: [], mcp: []}
+    invocation: {mode: manual, recommended_invocation: manual}
+    context_strategy: manual_only
+    agent_compatibility: codex
+    upstream: {}
+    duplicates: []
+    refactor_plan: []
+    manifest: {status: validated, version: v1}
+    quality_gate:
+      status: EXTREME
+      risk_level: LOW
+      checked_by: skill-check-cli-v1.1.0
+      checked_at: "2026-08-06T00:00:00Z"
+      checks:
+        C1: {status: PASS}
+        C2: {status: PASS}
+        C3: {status: PASS}
+        C4: {status: PASS}
+        C5: {status: WARN}
+        C6: {status: PASS}
+      warnings: []
+      recommendations: []
+    token_budget: {estimated_tokens: 300, estimation_method: ascii, default_context_cost: 0, context_mode: manual_only}
+    lifecycle: {status: Experimental}
+    review: {last_reviewed: "", reviewer: "", review_status: unreviewed}

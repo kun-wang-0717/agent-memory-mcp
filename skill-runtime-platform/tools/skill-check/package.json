@@ -1,0 +1,26 @@
+{
+  "name": "skill-check",
+  "version": "1.1.0",
+  "description": "Skill Manifest v1 / Quality Gate C1-C6 本地验证 CLI v1.1（只验证，不部署）",
+  "type": "module",
+  "bin": {
+    "skill-check": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "skill-check": "node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

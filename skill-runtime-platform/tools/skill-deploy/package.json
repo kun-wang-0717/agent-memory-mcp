@@ -1,0 +1,25 @@
+{
+  "name": "skill-deploy",
+  "version": "1.0.0",
+  "description": "Skill Deploy v1：单命令部署（registry 写入 + adapter 实例 + mapping + sync + 验证 + 报告），人工批准（--confirm）后一次完成",
+  "type": "module",
+  "bin": {
+    "skill-deploy": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

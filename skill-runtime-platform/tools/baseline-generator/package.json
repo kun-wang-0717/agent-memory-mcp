@@ -1,0 +1,25 @@
+{
+  "name": "baseline-generator",
+  "version": "2.0.0",
+  "description": "Registry Baseline Generator v2：从 registry.yaml 生成含完整 v1.2 治理字段快照的 registry-baseline-v2.json（只读）",
+  "type": "module",
+  "bin": {
+    "baseline-generator": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "baseline-generator": "node src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

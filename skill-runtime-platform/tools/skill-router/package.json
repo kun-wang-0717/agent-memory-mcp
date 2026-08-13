@@ -1,0 +1,25 @@
+{
+  "name": "skill-router",
+  "version": "1.0.0",
+  "description": "Skill Router v1：用户意图 → Workflow 匹配 → Skill 调用（resolve/plan）",
+  "type": "module",
+  "bin": {
+    "skill-router": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,19 @@
+summary:
+  skills: 1
+  changes: 1
+  manual_review: 1
+  validation: PASS
+skills:
+  - skill_id: etf-trading-analyst
+    changes:
+      - field: quality_gate.status
+        old: null
+        new: WARN
+    manual_review:
+      - field: context_strategy
+        old: manual_only
+        proposed: always_available
+        reason: MANUAL_REVIEW_REQUIRED
+    validation:
+      status: PASS
+      errors: []

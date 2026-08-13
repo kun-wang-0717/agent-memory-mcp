@@ -1,0 +1,21 @@
+user_skills:
+  - name: test-valid
+    skill_id: usr-test-valid
+    category: general
+    skill_type: knowledge
+    tier: utility
+    source: user-created
+    current_path: C:\NONEXISTENT\path\test-valid
+    description: bad path
+    dependencies: []
+    invocation: {mode: manual, recommended_invocation: manual}
+    context_strategy: manual_only
+    agent_compatibility: codex
+    upstream: {}
+    duplicates: []
+    refactor_plan: []
+    manifest: {status: validated, version: v1}
+    quality_gate: {status: WARN, risk_level: LOW}
+    token_budget: {estimated_tokens: 500, context_mode: manual_only}
+    lifecycle: {status: Experimental}
+    review: {review_status: reviewed}

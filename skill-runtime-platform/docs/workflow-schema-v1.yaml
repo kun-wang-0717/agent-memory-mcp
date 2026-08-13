@@ -1,0 +1,62 @@
+# Workflow Schema v1（正式化）
+#
+# 目的：将 workflows/*.yaml 临时定义升级为注册体系（workflow-registry.yaml）。
+
+schema_version: v1
+
+workflow:
+  workflow_id: string        # 唯一，如 futures-after-market-review
+  metadata:
+    name: string             # 中文名称，如 盘后复盘
+    agent_type: enum(agent_type)
+    risk_level: enum(risk_level)
+  trigger:
+    intent: [string]         # 用户意图关键词，Router 匹配用
+  steps:
+    - id: string             # step 唯一 id
+      skill: string          # registry skill name / skill_id
+      required: boolean      # 可选，默认 true
+      gate: string           # 可选，如 "Data Quality Score >=90"
+    - id: string
+      tool: string           # 非 skill 步骤（脚本/工具）
+      required: boolean
+  failure_handling:
+    <condition>: enum(failure_action)
+
+enums:
+  agent_type:
+    - research-agent
+    - utility-agent
+    - media-agent
+    - automation-agent
+  risk_level:
+    - LOW
+    - MEDIUM
+    - HIGH
+  failure_action:
+    - stop
+    - warn
+    - continue
+
+registry:
+  file: workflow-registry.yaml
+  fields:
+    - workflow_id
+    - metadata
+    - trigger
+    - skills          # 聚合：steps 中的 skill 列表
+    - agent_type
+    - risk_level
+    - steps
+    - quality_gate    # 可选：流程级 gate 描述
+    - failure_policy  # 聚合：failure_handling 摘要
+
+validation_rules:
+  W1: skill 必须存在于 registry（按 name 或 skill_id）
+  W2: adapter 必须存在（adapters/<skill_id>.yaml）
+  W3: 执行顺序合法（steps 非空、step id 唯一、无重复 skill、依赖顺序建议）
+  WR1: workflow_id 全局唯一
+  WR2: trigger.intent 非空
+  WR3: steps[].id 唯一
+  WR4: gate 格式有效（metric + threshold 或表达式）
+  WR5: tool step 引用的脚本/工具存在（scripts/ 或 runtime）

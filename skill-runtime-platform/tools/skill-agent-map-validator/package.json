@@ -1,0 +1,25 @@
+{
+  "name": "skill-agent-map-validator",
+  "version": "1.0.0",
+  "description": "Skill Agent Map v1 验证器（M1-M6：PASS/WARN/BLOCK）",
+  "type": "module",
+  "bin": {
+    "skill-agent-map-validator": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "skill-agent-map-validator": "node src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

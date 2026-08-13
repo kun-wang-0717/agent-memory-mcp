@@ -1,0 +1,40 @@
+schema_version: 1.0
+name: test-token-ascii
+skill_id: usr-test-token-ascii
+version: 1.0.0
+description: ASCII token estimation test fixture.
+owner: user_created
+source_type: local
+upstream: {}
+category: general
+type: knowledge
+tier: utility
+invocation:
+  mode: manual
+  disable_model_invocation: true
+context:
+  strategy: manual_only
+  estimated_tokens: 120
+  context_cost: small
+  token_budget:
+    total_estimated: 120
+    default_context_cost: 0
+    priority: low
+dependencies:
+  skills: []
+  tools: []
+  mcp: []
+agents:
+  supported: [codex]
+  limitations: test fixture
+lifecycle:
+  status: experimental
+  created: 2026-08-06
+  updated: 2026-08-06
+  last_reviewed: 2026-08-06
+refactor:
+  status: none
+  actions: []
+quality:
+  review_status: unreviewed
+  test_status: none

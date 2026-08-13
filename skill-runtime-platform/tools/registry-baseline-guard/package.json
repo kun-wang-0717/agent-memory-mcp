@@ -1,0 +1,26 @@
+{
+  "name": "registry-baseline-guard",
+  "version": "1.0.0",
+  "description": "Registry Baseline Guard v1：基于 registry-baseline-v1.json 对 Registry 变更做自动基线比较门禁（PASS/WARN/BLOCK）",
+  "type": "module",
+  "bin": {
+    "baseline-guard": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "baseline-guard": "node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

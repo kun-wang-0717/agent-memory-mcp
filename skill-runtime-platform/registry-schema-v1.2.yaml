@@ -1,0 +1,185 @@
+# Registry Schema v1.2（机器可读）
+schema_version: "1.2"
+principle:
+  - registry 为事实登记层，仅存摘要
+  - 详细报告保留于 SKILL_CHECK_REPORT.md
+  - 禁止字段重复（token 统一于 token_budget）
+  - 兼容 v1.1（见 migration_mapping）
+  - 字段必须声明 source 与 update
+
+user_skills:
+  - field: name
+    type: string
+    source: manual
+    update: manual
+    required: true
+  - field: skill_id
+    type: string
+    pattern: "usr-<category>-<name>"
+    source: manual
+    update: manual
+    required: true
+  - field: category
+    type: enum
+    values: [finance, media, research, engineering, automation, general]
+    source: manual
+    update: manual
+  - field: skill_type
+    type: enum
+    values: [knowledge, workflow, tool]
+    source: manual
+    update: manual
+  - field: tier
+    type: enum
+    values: [core, domain, utility, candidate]
+    source: manual
+    update: manual
+  - field: source
+    type: string
+    source: manual
+    update: manual
+  - field: current_path
+    type: string
+    source: manual
+    update: manual
+  - field: description
+    type: string
+    source: skill.yaml
+    update: auto_sync
+  - field: dependencies
+    type: object
+    structure:
+      skills: [string]
+      tools: [string]
+      mcp: [string]
+    source: "skill.yaml + adapter-check"
+    update: manual
+    conflict: adapter-check 优先
+  - field: invocation
+    type: object
+    structure:
+      mode: "enum[always, on_demand, manual]"
+      recommended_invocation: "enum[auto, manual, disabled]"
+    source: manual
+    update: manual
+  - field: context_strategy
+    type: enum
+    values: [always_available, load_on_demand, manual_only]
+    source: skill.yaml
+    update: manual
+  - field: agent_compatibility
+    type: enum
+    values: [codex, claude, generic]
+    source: manual
+    update: manual
+  - field: upstream
+    type: object
+    source: manual
+    update: manual
+  - field: duplicates
+    type: array
+    source: manual
+    update: manual
+  - field: refactor_plan
+    type: array
+    source: manual
+    update: manual
+
+  # ---- 新增治理字段 ----
+  - field: manifest
+    type: object
+    source: "manual + skill-check"
+    update: "auto_for_validated"
+    structure:
+      status: "enum[draft, migrated, validated]"
+      version: v1
+  - field: quality_gate
+    type: object
+    source: skill-check
+    update: auto
+    structure:
+      status: "enum[PASS, WARN, FAIL, NOT_RUN]"
+      risk_level: "enum[LOW, MEDIUM, HIGH]"
+      checked_by: string
+      checked_at: datetime
+      checks:
+        C1:
+          status: "enum[PASS, WARN, FAIL]"
+        C2:
+          status: "enum[PASS, WARN, FAIL]"
+        C3:
+          status: "enum[PASS, WARN, FAIL]"
+        C4:
+          status: "enum[PASS, WARN, FAIL]"
+        C5:
+          status: "enum[PASS, WARN, FAIL]"
+        C6:
+          status: "enum[PASS, WARN, FAIL]"
+      warnings:
+        - type: "enum[token, dependency, structure, compatibility, configuration]"
+          message: string
+          impact: string
+          mitigation: string
+      recommendations:
+        - priority: "enum[P0, P1, P2]"
+          action: string
+  - field: token_budget
+    type: object
+    source: skill-check
+    update: auto
+    conflict: skill-check 优先于 skill.yaml
+    structure:
+      estimated_tokens: int
+      estimation_method: "enum[ascii, cjk-weighted, auto]"
+      default_context_cost: int
+      context_mode: "enum[always_available, load_on_demand, manual_only]"
+  - field: lifecycle
+    type: object
+    source: manual
+    update: manual
+    structure:
+      status: "enum[Draft, Review, Experimental, Active, Deprecated, Archive]"
+      first_seen: date
+      updated: date
+  - field: review
+    type: object
+    source: manual
+    update: manual
+    structure:
+      last_reviewed: date
+      reviewer: string
+      review_status: "enum[unreviewed, reviewed]"
+
+update_policy:
+  auto:
+    - token_budget
+    - quality_gate
+    - "manifest.status(validated)"
+  manual:
+    - category
+    - dependencies
+    - invocation
+    - agent_compatibility
+    - tier
+    - upstream
+    - duplicates
+    - refactor_plan
+    - lifecycle
+    - review
+
+conflict_rules:
+  - field: token_budget
+    priority: "skill-check > skill.yaml"
+  - field: dependencies
+    priority: "adapter-check > skill.yaml"
+  - field: quality_gate
+    priority: "skill-check（自动字段以工具为准）"
+
+migration_mapping:
+  v1.1_estimated_tokens: "移除 → token_budget.estimated_tokens"
+  v1.1_token_budget: "保留 + estimation_method；context_mode 沿用"
+  v1.1_manifest_status: "→ manifest"
+  v1.1_quality_gate_status: "→ quality_gate（扩展 risk_level/checks/warnings/recommendations/checked_at）"
+  v1.1_last_reviewed: "→ review.last_reviewed"
+  v1.1_lifecycle_status_lowercase: "→ 大写枚举（experimental→Experimental 等）"
+  v1.1_lifecycle_last_reviewed: "→ review.last_reviewed"

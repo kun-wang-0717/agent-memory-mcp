@@ -1,0 +1,6 @@
+version: v1
+skills:
+  usr-test-valid:
+    agent_binding: {agent_type: utility-agent, enabled: true, approval_required: true}
+    adapter: {mode: manual, deployment_status: approved}
+    risk: {level: LOW, review_required: false}

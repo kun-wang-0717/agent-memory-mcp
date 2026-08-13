@@ -1,0 +1,43 @@
+# Registry Schema v1.2（registry-updater 校验子集：仅治理字段）
+schema_version: "1.2"
+
+manifest:
+  status: [draft, migrated, validated]
+  version: string
+
+quality_gate:
+  status: [PASS, WARN, FAIL, NOT_RUN]
+  risk_level: [LOW, MEDIUM, HIGH]
+  checked_by: string
+  checked_at: string
+  checks:
+    C1: [PASS, WARN, FAIL]
+    C2: [PASS, WARN, FAIL]
+    C3: [PASS, WARN, FAIL]
+    C4: [PASS, WARN, FAIL]
+    C5: [PASS, WARN, FAIL]
+    C6: [PASS, WARN, FAIL]
+  warnings:
+    - type: [token, dependency, structure, compatibility, configuration]
+      message: string
+      impact: string
+      mitigation: string
+  recommendations:
+    - priority: [P0, P1, P2]
+      action: string
+
+token_budget:
+  estimated_tokens: int
+  estimation_method: [ascii, cjk-weighted, auto]
+  default_context_cost: int
+  context_mode: [always_available, load_on_demand, manual_only]
+
+manual_fields:
+  - category
+  - dependencies
+  - invocation
+  - context_strategy
+  - agent_compatibility
+  - upstream
+  - lifecycle.status
+  - review

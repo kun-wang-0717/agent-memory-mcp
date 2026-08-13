@@ -1,0 +1,44 @@
+# Registry Schema v1.2（validator 捆绑副本，与 ~/Projects/user-skills/registry-schema-v1.2.yaml 同源）
+schema_version: "1.2"
+principle:
+  - registry 为事实登记层，仅存摘要
+  - 详细报告保留于 SKILL_CHECK_REPORT.md
+  - 禁止字段重复
+  - 兼容 v1.1（legacy 字段检测为 WARN）
+
+user_skills:
+  required:
+    - name
+    - skill_id
+    - category
+    - skill_type
+    - tier
+    - source
+    - description
+    - dependencies
+    - invocation
+    - context_strategy
+    - agent_compatibility
+    - upstream
+    - duplicates
+    - refactor_plan
+    - manifest
+    - quality_gate
+    - token_budget
+    - lifecycle
+    - review
+
+enums:
+  manifest.status: [draft, migrated, validated]
+  manifest.version: [v1]
+  quality_gate.status: [PASS, WARN, FAIL]
+  quality_gate.risk_level: [LOW, MEDIUM, HIGH]
+  token_budget.context_mode: [always_available, load_on_demand, manual_only]
+  lifecycle.status: [Draft, Review, Experimental, Active, Deprecated, Archive]
+  checks: [PASS, WARN, FAIL]
+
+legacy_fields:
+  - manifest_status
+  - quality_gate_status
+  - estimated_tokens
+  - last_reviewed

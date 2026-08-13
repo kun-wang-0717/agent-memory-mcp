@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+
+# 临时诊断产物（可再生成）
+.drift_diffs/
+.gh_skill_diffs/
+.drift_report.json
+.drift_summary.txt
+.gh_skill_tree.txt
+.gh_vs_local_matrix.json
+.verify_after_converge.json
+
+# 一次性工作脚本 / 转储
+scripts/work/
+
+# 本地环境
+.venv/
+.env
+# Mem0 POC 产物（可重建：向量数据 / 日志 / 一次性脚本）
+poc/mem0-poc/.venv/
+poc/mem0-poc/results/mem0_data/
+poc/mem0-poc/results/mem0_qdrant/
+poc/mem0-poc/results/*.db
+poc/mem0-poc/results/*.log
+poc/mem0-poc/results/*.out
+poc/mem0-poc/patch*.py
+poc/mem0-poc/results/probe_data/
+
+
+# MCP server 本地运行产物（可重建：向量库/历史/测试临时目录/日志）
+mcp-server/data/
+mcp-server/tests/tmp/
+mcp-server/*.log
+mcp-server/*.log.err
+mcp-server/tests/*.log
+mcp-server/tests/*.log.err
+
+# opencode ��������״̬��goals/�Ự/������棩
+.opencode/
+
+
+# mcp-server ���ػ������ / ��ʱ������ؽ���
+mcp-server/.venv_ready
+mcp-server/_poc_freeze.txt
+reports/governance-check/
+

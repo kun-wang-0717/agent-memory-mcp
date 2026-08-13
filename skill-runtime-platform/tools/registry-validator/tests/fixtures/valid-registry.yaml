@@ -1,0 +1,67 @@
+meta:
+  version: v1.2
+user_skills:
+  - name: demo-skill-a
+    skill_id: usr-general-demo-a
+    category: general
+    skill_type: knowledge
+    tier: utility
+    source: user-created
+    description: 有效条目 A
+    dependencies: {skills: [], tools: [], mcp: []}
+    invocation: {mode: manual, recommended_invocation: manual}
+    context_strategy: manual_only
+    agent_compatibility: codex
+    upstream: {}
+    duplicates: []
+    refactor_plan: []
+    manifest: {status: validated, version: v1}
+    quality_gate:
+      status: WARN
+      risk_level: LOW
+      checked_by: skill-check-cli-v1.1.0
+      checked_at: "2026-08-06T00:00:00Z"
+      checks:
+        C1: {status: PASS}
+        C2: {status: PASS}
+        C3: {status: PASS}
+        C4: {status: PASS}
+        C5: {status: WARN}
+        C6: {status: PASS}
+      warnings: []
+      recommendations: []
+    token_budget: {estimated_tokens: 500, estimation_method: cjk-weighted, default_context_cost: 0, context_mode: manual_only}
+    lifecycle: {status: Experimental}
+    review: {last_reviewed: "2026-08-06", reviewer: "", review_status: unreviewed}
+  - name: demo-skill-b
+    skill_id: usr-general-demo-b
+    category: finance
+    skill_type: workflow
+    tier: domain
+    source: user-created
+    description: 有效条目 B
+    dependencies: {skills: [], tools: [python], mcp: [FTShare]}
+    invocation: {mode: manual, recommended_invocation: manual}
+    context_strategy: manual_only
+    agent_compatibility: codex
+    upstream: {}
+    duplicates: []
+    refactor_plan: []
+    manifest: {status: migrated, version: v1}
+    quality_gate:
+      status: PASS
+      risk_level: LOW
+      checked_by: skill-check-cli-v1.1.0
+      checked_at: "2026-08-06T00:00:00Z"
+      checks:
+        C1: {status: PASS}
+        C2: {status: PASS}
+        C3: {status: PASS}
+        C4: {status: PASS}
+        C5: {status: PASS}
+        C6: {status: PASS}
+      warnings: []
+      recommendations: []
+    token_budget: {estimated_tokens: 800, estimation_method: cjk-weighted, default_context_cost: 0, context_mode: load_on_demand}
+    lifecycle: {status: Experimental}
+    review: {last_reviewed: "2026-08-06", reviewer: "", review_status: unreviewed}

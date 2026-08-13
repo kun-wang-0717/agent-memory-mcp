@@ -1,0 +1,67 @@
+# Skill Manifest v1 — 标准模板
+# 生成规则：create-user-skill <name> [flags]
+# 默认值保守（禁止自动调用、manual_only），创建后等待用户修改。
+
+schema_version: 1.0
+
+# --- 基础信息 ---
+name: <skill-name>            # 必填：小写连字符，与目录名一致
+skill_id: usr-<category>-<skill-name>
+version: 0.1.0
+description: "<一句话说明用途与触发场景，≤500 字符>"
+
+# --- 来源信息 ---
+owner: user_created           # user_created | third_party | adapted
+source_type: local            # local | git | mcp-doc | template | marketplace
+upstream:                     # owner=third_party/adapted 时必填
+  url: ""
+  version: ""
+  license: ""
+
+# --- 分类 ---
+category: general             # finance | media | research | engineering | automation | general
+type: workflow                # knowledge | workflow | tool
+tier: domain                  # core | domain | utility
+
+# --- 调用策略（默认保守，等待用户修改）---
+invocation:
+  mode: manual                # always | on_demand | manual
+  disable_model_invocation: true   # 默认 true：未审阅前禁止自动触发
+
+# --- 上下文控制 ---
+context:
+  strategy: manual_only       # always_available | load_on_demand | manual_only
+  estimated_tokens: 0         # 由 skill-check 估算后回填
+  context_cost: small         # small(<5k) | medium(5k-15k) | large(>15k)
+  token_budget:
+    total_estimated: 0
+    default_context_cost: 0   # always_available = total_estimated，其余 = 0
+    priority: medium          # high | medium | low
+
+# --- 依赖 ---
+dependencies:
+  skills: []                  # 依赖的其他 User Skill（skill_id）
+  tools: []                   # 外部 CLI / 工具，如 ffmpeg、whisper
+  mcp: []                     # MCP Server，如 FTShare
+
+# --- Agent 兼容 ---
+agents:
+  supported: [codex]          # codex | claude | generic
+  limitations: ""             # 例如：依赖 FTShare MCP，仅 Codex 可用
+
+# --- 生命周期 ---
+lifecycle:
+  status: experimental        # experimental | active | deprecated | archive_candidate | archived
+  created: 2026-08-06
+  updated: 2026-08-06
+  last_reviewed: ""           # skill-check 通过后回填
+
+# --- 重构 ---
+refactor:
+  status: none                # none | planned | in_progress
+  actions: []                 # 建议步骤：拆 references / 收敛副本 / 拆分流程
+
+# --- 质量 ---
+quality:
+  review_status: unreviewed   # unreviewed | reviewed
+  test_status: none           # none | planned | passed | failed

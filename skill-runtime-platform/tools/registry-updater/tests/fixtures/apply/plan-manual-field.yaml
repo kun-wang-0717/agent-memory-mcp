@@ -1,0 +1,17 @@
+summary:
+  skills: 1
+  changes: 1
+  manual_review: 0
+  validation: PASS
+skills:
+  - skill_id: etf-trading-analyst
+    changes:
+      - field: category
+        old: finance
+        new: media
+        source: skill-check
+        reason: 人工字段（应被禁止）
+    manual_review: []
+    validation:
+      status: PASS
+      errors: []

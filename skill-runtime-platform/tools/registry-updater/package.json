@@ -1,0 +1,26 @@
+{
+  "name": "registry-updater",
+  "version": "1.0.0",
+  "description": "Registry Updater v1：消费 skill-check CLI v1.1 JSON，按 Registry Schema v1.2 生成更新计划（dry-run first，不写 registry）",
+  "type": "module",
+  "bin": {
+    "registry-updater": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "registry-updater": "node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

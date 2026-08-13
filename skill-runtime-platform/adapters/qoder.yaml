@@ -1,0 +1,38 @@
+adapter_schema_version: '1.0'
+agent:
+  name: qoder
+  runtime: 未安装
+  status: UNKNOWN_LOCAL_NOT_INSTALLED
+  note: 本机未发现 qoder CLI/安装目录
+capabilities:
+  skill_format:
+    SKILL.md:
+      status: UNKNOWN_LOCAL_NOT_INSTALLED
+      reason: not_installed
+    frontmatter:
+      status: UNKNOWN_LOCAL_NOT_INSTALLED
+      reason: not_installed
+    skill.yaml:
+      status: UNKNOWN_LOCAL_NOT_INSTALLED
+      reason: not_installed
+  references:
+    status: UNKNOWN_LOCAL_NOT_INSTALLED
+    reason: not_installed
+  scripts:
+    status: UNKNOWN_LOCAL_NOT_INSTALLED
+    reason: not_installed
+  invocation:
+    manual:
+      status: UNKNOWN_LOCAL_NOT_INSTALLED
+      reason: not_installed
+    disable_model_invocation:
+      status: UNKNOWN_LOCAL_NOT_INSTALLED
+      reason: not_installed
+  dependency_check:
+    status: UNKNOWN_LOCAL_NOT_INSTALLED
+    reason: not_installed
+  context_loading:
+    status: UNKNOWN_LOCAL_NOT_INSTALLED
+    reason: not_installed
+limitations:
+- 本机未安装，接入前需安装并完成能力探测

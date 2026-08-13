@@ -1,0 +1,26 @@
+{
+  "name": "adapter-check",
+  "version": "1.0.0",
+  "description": "Adapter Check v1：基于 Registry v1.2 + Baseline v2 的 Adapter 治理检查（PASS/WARN/BLOCK）",
+  "type": "module",
+  "bin": {
+    "adapter-check": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "adapter-check": "node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

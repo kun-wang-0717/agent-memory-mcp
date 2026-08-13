@@ -1,0 +1,7 @@
+mem0ai==2.0.18
+qdrant-client==1.19.0
+sentence-transformers==5.7.0
+fastembed==0.8.0
+mcp>=2.0.0
+ruamel.yaml
+pyyaml

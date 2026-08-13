@@ -1,0 +1,38 @@
+adapter_schema_version: '1.0'
+agent:
+  name: claude
+  runtime: claude 2.1.70
+  probe: 未完成（CLI 未登录）
+capabilities:
+  skill_format:
+    SKILL.md:
+      status: UNKNOWN
+      reason: not_probe_verified
+    frontmatter:
+      status: UNKNOWN
+      reason: not_probe_verified
+    skill.yaml:
+      status: unknown
+      reason: not_probe_verified
+  references:
+    status: UNKNOWN
+    reason: not_probe_verified
+  scripts:
+    status: UNKNOWN
+    reason: not_probe_verified
+  invocation:
+    manual:
+      status: UNKNOWN
+      reason: not_probe_verified
+    disable_model_invocation:
+      status: UNKNOWN
+      reason: not_probe_verified
+  dependency_check:
+    status: UNKNOWN
+    reason: not_probe_verified
+  context_loading:
+    status: UNKNOWN
+    reason: not_probe_verified
+limitations:
+- CLI 未登录（Not logged in），认证探测未完成；禁止根据 Codex 结果推断
+- 静态痕迹（~/.claude/skills 存在 5 个技能）不构成能力证据

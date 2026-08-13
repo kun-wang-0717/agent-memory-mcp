@@ -1,0 +1,349 @@
+version: v1
+schema:
+  agent_type:
+  - research-agent
+  - utility-agent
+  - media-agent
+  - automation-agent
+  deployment_status:
+  - draft
+  - approved
+  - deployed
+  - disabled
+  field_sources:
+    registry_auto:
+    - skill_id
+    - current_path
+    - lifecycle
+    - quality_gate
+    - risk_level
+    manual:
+    - agent_type
+    - enabled
+    - approval_required
+    - deployment_status
+skills:
+  usr-fin-data-validation:
+    registry:
+      skill_id: usr-fin-data-validation
+      current_path: <your-machine>/.codex/skills/usr-fin-data-validation
+      lifecycle: Experimental
+      quality_gate: WARN
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 数据核验规范，跨技能引用
+  usr-fin-report-writing:
+    registry:
+      skill_id: usr-fin-report-writing
+      current_path: <your-machine>/.codex/skills/usr-fin-report-writing
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: MEDIUM
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: MEDIUM
+      review_required: true
+    notes: 写作规范，被多技能引用
+  usr-fin-futures-market-analysis:
+    registry:
+      skill_id: usr-fin-futures-market-analysis
+      current_path: <your-machine>/.codex/skills/usr-fin-futures-market-analysis
+      lifecycle: Experimental
+      quality_gate: WARN
+      risk_level: MEDIUM
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: MEDIUM
+      review_required: true
+    notes: 全流程期货分析，FTShare 依赖，部署需人工确认
+  usr-fin-hot-commodity-hunter:
+    registry:
+      skill_id: usr-fin-hot-commodity-hunter
+      current_path: <your-machine>/.codex/skills/usr-fin-hot-commodity-hunter
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 热点猎手，依赖 FTShare 与三个规范技能
+  usr-fin-commodity-panorama:
+    registry:
+      skill_id: usr-fin-commodity-panorama
+      current_path: <your-machine>/.codex/skills/usr-fin-commodity-panorama
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: MEDIUM
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: MEDIUM
+      review_required: true
+    notes: 持仓博弈分析，依赖 FTShare
+  usr-fin-etf-analyst:
+    registry:
+      skill_id: usr-fin-etf-analyst
+      current_path: <your-machine>/.codex/skills/usr-fin-etf-analyst
+      lifecycle: Experimental
+      quality_gate: WARN
+      risk_level: MEDIUM
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: MEDIUM
+      review_required: true
+    notes: 最大上下文技能，manual_only，部署需人工确认
+  usr-fin-macro-interpretation:
+    registry:
+      skill_id: usr-fin-macro-interpretation
+      current_path: <your-machine>/.codex/skills/usr-fin-macro-interpretation
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 组合三个共享规范，依赖 FTShare
+  usr-fin-ftshare-usage:
+    registry:
+      skill_id: usr-fin-ftshare-usage
+      current_path: <your-machine>/.codex/skills/usr-fin-ftshare-usage
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: FTShare MCP 使用指南
+  usr-fin-ict-analysis:
+    registry:
+      skill_id: usr-fin-ict-analysis
+      current_path: <your-machine>/.codex/skills/usr-fin-ict-analysis
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: ICT 结构分析，Python 计算
+  usr-fin-trading-coach:
+    registry:
+      skill_id: usr-fin-trading-coach
+      current_path: <your-machine>/.codex/skills/usr-fin-trading-coach
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 交易复盘工具，外部 repo
+  usr-media-subtitle-processor:
+    registry:
+      skill_id: usr-media-subtitle-processor
+      current_path: <your-machine>/.codex/skills/usr-media-subtitle-processor
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: media-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 字幕流水线，本机 Python/Whisper
+  usr-media-final-video-checker:
+    registry:
+      skill_id: usr-media-final-video-checker
+      current_path: <your-machine>/.codex/skills/usr-media-final-video-checker
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: media-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 终检渲染，ffmpeg
+  usr-research-crop-weather:
+    registry:
+      skill_id: usr-research-crop-weather
+      current_path: <your-machine>/.codex/skills/usr-research-crop-weather
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: MEDIUM
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: MEDIUM
+      review_required: true
+    notes: 天气研究，web 数据源
+  usr-research-elnino:
+    registry:
+      skill_id: usr-research-elnino
+      current_path: <your-machine>/.codex/skills/usr-research-elnino
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: research-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: ENSO 监控，web 数据源 + 严格事实核查
+  usr-automation-agent-browser:
+    registry:
+      skill_id: usr-automation-agent-browser
+      current_path: <your-machine>/.codex/skills/usr-automation-agent-browser
+      lifecycle: Active
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: automation-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 浏览器自动化，外部 infsh 服务
+  usr-general-summarize:
+    registry:
+      skill_id: usr-general-summarize
+      current_path: <your-machine>/.codex/skills/usr-general-summarize
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 轻量总结工具（第三方）
+  usr-general-find-skills:
+    registry:
+      skill_id: usr-general-find-skills
+      current_path: <your-machine>/.codex/skills/usr-general-find-skills
+      lifecycle: Review
+      quality_gate: PASS
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 技能发现（skills.sh，第三方）
+  usr-general-self-improvement:
+    registry:
+      skill_id: usr-general-self-improvement
+      current_path: <your-machine>/.codex/skills/usr-general-self-improvement
+      lifecycle: Active
+      quality_gate: WARN
+      risk_level: LOW
+    agent_binding:
+      agent_type: utility-agent
+      enabled: true
+      approval_required: true
+    adapter:
+      mode: manual
+      deployment_status: approved
+    risk:
+      level: LOW
+      review_required: false
+    notes: 元认知技能

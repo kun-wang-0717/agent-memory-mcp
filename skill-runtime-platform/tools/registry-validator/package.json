@@ -1,0 +1,26 @@
+{
+  "name": "registry-validator",
+  "version": "1.0.0",
+  "description": "Registry v1.2 Schema Validator（只读验证门禁）：在 apply/sync/adapter 流程前验证 registry.yaml 是否符合 Schema v1.2",
+  "type": "module",
+  "bin": {
+    "registry-validator": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "registry-validator": "node src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

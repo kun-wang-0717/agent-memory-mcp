@@ -1,0 +1,11 @@
+﻿{
+  "$schema": "https://opencode.ai/config.json",
+  "//": "项目级 opencode 配置：接入本项目统一记忆 MCP。首次使用先运行 scripts/setup_mcp_venv.ps1 创建独立 venv；命令相对路径以项目根为 cwd。",
+  "mcp": {
+    "agent-memory-mcp": {
+      "type": "local",
+      "command": ["mcp-server\\.venv\\Scripts\\python.exe", "mcp-server\\launch_mcp_server.py"],
+      "enabled": true
+    }
+  }
+}

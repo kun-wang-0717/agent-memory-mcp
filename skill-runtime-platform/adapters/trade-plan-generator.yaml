@@ -1,0 +1,15 @@
+adapter_version: v1
+skill_id: trade-plan-generator
+agent_type: utility-agent
+adapter_mode: manual
+enabled: true
+approval_required: true
+deployment_status: approved
+risk_level: MEDIUM
+source: registry
+created_from: skill-deploy-v1
+approval:
+  status: approved
+  reviewer: skill-deploy-enable
+  approved_at: '2026-08-08'
+  reason: 用户批准启用（2026-08-08）

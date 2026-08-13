@@ -1,0 +1,36 @@
+# Skill Manifest v1 — skill.yaml Schema（skill-check C2/C3 校验依据）
+schema_version: 1.0
+fields:
+  required:
+    - name              # string，小写连字符，与目录名一致
+    - skill_id          # string，usr-<category>-<name>
+    - version           # SemVer
+    - description       # string，≤500 字符
+    - owner             # user_created | third_party | adapted
+    - category          # finance | media | research | engineering | automation | general
+    - type              # knowledge | workflow | tool（registry 别名 skill_type）
+    - tier              # core | domain | utility
+    - invocation        # {mode, disable_model_invocation}
+    - context           # {strategy, estimated_tokens, context_cost, token_budget}
+    - dependencies      # {skills[], tools[], mcp[]}
+    - agents            # {supported[], limitations}（registry 别名 agent_compatibility）
+    - lifecycle         # {status, created, updated, last_reviewed}
+    - refactor          # {status, actions[]}
+    - quality           # {review_status, test_status}
+enums:
+  category: [finance, media, research, engineering, automation, general]
+  type: [knowledge, workflow, tool]
+  tier: [core, domain, utility]
+  owner: [user_created, third_party, adapted]
+  invocation.mode: [always, on_demand, manual]
+  context.strategy: [always_available, load_on_demand, manual_only]
+  context.context_cost: [small, medium, large]
+  lifecycle.status: [experimental, active, deprecated, archive_candidate, archived]
+  agents.supported: [codex, claude, generic]
+quality_gate:
+  c1_structure: "SKILL.md 缺失=FAIL；skill.yaml 缺失=FAIL；README 缺失=WARN；可选目录缺失=WARN"
+  c2_manifest: "必填字段缺失或枚举非法=FAIL；输出缺失字段列表"
+  c3_invocation: "manual 必须 disable_model_invocation=true；always_available 不得 context_cost=large；冲突=FAIL"
+  c4_dependencies: "静态检查 skills/tools/mcp 声明；引用的 Skill 不存在=FAIL；不执行依赖"
+  c5_size_token: "SKILL.md ≤8KB=PASS；8-16KB=WARN；>16KB=FAIL；tokens≈字符数/4；检查 context 预算一致性"
+  c6_references: "SKILL.md 引用的路径不存在=FAIL；空目录=WARN；文件存在=PASS"

@@ -1,0 +1,119 @@
+# Dependencies Schema v2（正式化）
+#
+# 目的：在 v1（skills/tools/mcp/external 数据源）基础上新增 code 类别，
+#      将“技能需要调用的代码资产”纳入声明式管理（scripts / requirements / external_code / shared）。
+# 兼容性：v2 向后兼容 v1；code 为可选类别，无代码资产的技能可省略。
+#         v1 文件保留为历史版本（superseded_by 本文件）。
+
+schema_version: v2
+
+categories:
+  skills:
+    description: User Skill 依赖（含技能产物）
+    fields:
+      id: string
+      purpose: enum(purpose)
+      required: boolean
+      failure_policy: enum(failure_policy)
+      gate:
+        metric: string
+        threshold: number
+  tools:
+    description: 本地工具 / 运行时 / 库
+    fields:
+      id: string
+      purpose: enum(purpose)
+  mcp:
+    description: MCP 服务
+    fields:
+      id: string
+      required: boolean
+  external:
+    description: 外部数据源 / API / 输入文件 / 后端服务 / 知识参考
+    fields:
+      id: string
+      purpose: enum(purpose)
+  code:
+    description: 技能代码资产（A 类 in-library 脚本 / pip 依赖 / B 类外部代码引用 / C 类共享库）
+    fields:
+      scripts:          # A 类 in-library 脚本清单（与库内实际文件一一对应）
+        - path: string              # 相对技能根，禁止绝对路径 / junction 路径
+          purpose: enum(purpose)
+          runtime: enum(runtime)    # python | python3 | node | bash | <解释器绝对路径>
+          python_version: string    # 可选，如 ">=3.10"
+          deps: [string]            # 可选；或统一走 requirements
+          required: boolean
+      requirements:     # pip 依赖文件（有 scripts 的技能必填其一：requirements 或 scripts[].deps）
+        - string                    # 相对技能根，如 scripts/requirements.txt
+      external_code:    # B 类 out-of-library 引用（各自仓库管理，技能只声明，禁止复制入库）
+        - id: string
+          repo_url: string
+          local_path: string        # 本机路径（声明用）
+          version: string           # 必须 pin（commit sha / tag）
+          required: boolean
+          purpose: enum(purpose)
+          files: [string]           # 所需文件清单
+          probe: string             # 启动前探针命令（可选）
+          failure_policy: enum(failure_policy)
+      shared:           # C 类共享库（预留，阶段 3）
+        - id: string
+          path: string
+          version: string
+
+enums:
+  purpose:
+    - data_acquisition
+    - data_processing
+    - quality_gate
+    - output_standardization
+    - market_data
+    - cross_validation
+    - reference
+    - runtime
+    - artifact_input
+    - upstream_skill
+  runtime:
+    - python
+    - python3
+    - node
+    - bash
+  failure_policy:
+    - block
+    - warn
+    - skip
+
+compat:
+  registry_v1_1_array: "保留（只读兼容，不删除）"
+  registry_schema_v1_2:
+    structure:
+      skills: [string]
+      tools: [string]
+      mcp: [string]
+    note: registry 记录保持旧格式，直到 registry-schema v1.3 批准后批量迁移
+  v1_sidecar: "dependencies-registry.yaml 原 v1 条目向后兼容；code 为可选类别，缺失不报错"
+
+validation_rules:
+  D1: schema 合法（类别、字段、枚举）
+  D2: skill 引用存在（skills[].id 必须存在于 registry 或已知 Skill 集）
+  D3: required 字段有效（boolean）
+  D4: failure_policy 有效（block / warn / skip）
+  D5: workflow 依赖可解析（workflow-registry 中 skill step 可解析到 dependencies-registry 或 registry）
+  D6: code.scripts 路径存在且相对技能根（BLOCK：禁止绝对路径 / junction 路径）
+  D7: code.external_code.version 必须 pin（BLOCK：commit sha / tag 必填）
+
+storage:
+  file: dependencies-registry.yaml
+  format:
+    version: v2
+    skills:
+      <skill_id>:
+        dependencies:
+          skills: []
+          tools: []
+          mcp: []
+          external: []
+          code:            # 新增（可选）
+            scripts: []
+            requirements: []
+            external_code: []
+            shared: []

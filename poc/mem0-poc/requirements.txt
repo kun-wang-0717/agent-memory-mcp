@@ -1,0 +1,6 @@
+﻿mem0ai==2.0.18
+chromadb==1.5.9
+qdrant-client==1.19.0
+sentence-transformers==5.7.0
+# 中文本地 embedding：BAAI/bge-small-zh-v1.5（512 维，约 95MB，首次运行自动下载）
+# 网络：huggingface.co 直连被墙时，设置 HTTPS_PROXY/HTTP_PROXY 指向本地代理

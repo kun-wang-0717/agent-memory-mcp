@@ -1,0 +1,36 @@
+schema_version: 1.0
+manifest_version: v1
+name: skill-b
+skill_id: usr-general-b
+version: 1.0.0
+description: skill B fixture
+owner: user_created
+category: finance
+type: workflow
+tier: domain
+invocation:
+  mode: manual
+  disable_model_invocation: true
+context:
+  strategy: manual_only
+  estimated_tokens: 800
+  context_cost: small
+  token_budget:
+    total_estimated: 800
+    default_context_cost: 0
+    priority: medium
+dependencies:
+  skills: []
+  tools: [python]
+  mcp: [FTShare]
+agents:
+  supported: [codex]
+  limitations: ""
+lifecycle:
+  status: experimental
+refactor:
+  status: none
+  actions: []
+quality:
+  review_status: unreviewed
+  test_status: none

@@ -1,0 +1,25 @@
+{
+  "name": "dependencies-normalizer",
+  "version": "1.0.0",
+  "description": "Dependencies Normalizer v1：Registry v1.1 扁平依赖数组 → v1 结构化 {skills,tools,mcp,external}（只读分析，不修改 registry）",
+  "type": "module",
+  "bin": {
+    "dependencies-normalizer": "src/index.ts"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

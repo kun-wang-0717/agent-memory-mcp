@@ -1,0 +1,30 @@
+﻿# Generated / dependency artifacts
+node_modules/
+__pycache__/
+*.pyc
+*.bak
+*.log
+
+# Local runtime probe & generated snapshots (regenerable from adapters/ + mappings/ + registry.yaml)
+runtime/
+probe/
+backup/
+archive/
+migration_backup/
+migration-out/
+platform-bundle/
+platform-bundle.zip
+loaded-agent-runtime.json
+dependencies-normalized.json
+runtime-manifest.bak.json
+
+# Transient check outputs
+tests/output/
+**/tests/output/
+.dep-check*.json
+.adapter-final.json
+registry_backup_before_apply.yaml
+registry_apply_diff.json
+
+# Central skill library is its own repository (skill-runtime-skills)
+skill-library/

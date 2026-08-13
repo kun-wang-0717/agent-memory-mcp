@@ -1,0 +1,40 @@
+schema_version: 1.0
+name: test-token-cjk
+skill_id: usr-test-token-cjk
+version: 1.0.0
+description: 中文加权 token 估算测试夹具。
+owner: user_created
+source_type: local
+upstream: {}
+category: general
+type: knowledge
+tier: utility
+invocation:
+  mode: manual
+  disable_model_invocation: true
+context:
+  strategy: manual_only
+  estimated_tokens: 400
+  context_cost: small
+  token_budget:
+    total_estimated: 400
+    default_context_cost: 0
+    priority: low
+dependencies:
+  skills: []
+  tools: []
+  mcp: []
+agents:
+  supported: [codex]
+  limitations: test fixture
+lifecycle:
+  status: experimental
+  created: 2026-08-06
+  updated: 2026-08-06
+  last_reviewed: 2026-08-06
+refactor:
+  status: none
+  actions: []
+quality:
+  review_status: unreviewed
+  test_status: none

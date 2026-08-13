@@ -1,0 +1,45 @@
+adapter_schema_version: '1.0'
+agent:
+  name: codex
+  runtime: codex-cli 0.146.0
+  probe: Agent Capability Probe v1 (2026-08-06)
+capabilities:
+  skill_format:
+    SKILL.md:
+      status: SUPPORTED
+      evidence: 'P1: 临时 CODEX_HOME 中 capability-test-skill 被发现并列入技能目录；SKILL.md 为技能单元。'
+    frontmatter:
+      status: SUPPORTED
+      evidence: 'P1: name/description 与 SKILL.md frontmatter 逐字一致。'
+    skill.yaml:
+      status: adapter_only
+      evidence: 'P2: 运行时以 SKILL.md frontmatter 为元数据；skill.yaml 为惰性文件（模型原话 inert file）。'
+  references:
+    status: SUPPORTED
+    evidence: 'P2: 按需读取 references/test-reference.md 返回 PROBE_TOKEN: reference-loaded-ok。'
+  scripts:
+    status: SUPPORTED
+    evidence: 'P3: Git Bash 执行 probe-script.sh 成功（PROBE_SCRIPT_OK），沙箱内无需授权。'
+  invocation:
+    manual:
+      status: SUPPORTED
+      evidence: 'P4: 显式点名即可调用（探测中实际执行了 SKILL.md 工作流）。'
+    disable_model_invocation:
+      status: PARTIAL
+      evidence: 'P4: 模型层不识别该标志——匹配 description 仍会调用；宿主加载器未直接检查（模型自述）。'
+  dependency_check:
+    status: UNSUPPORTED
+    evidence: 'P2: skill.yaml 声明的 tools/mcp 依赖不被解析、不检测、不提示缺失。'
+  context_loading:
+    status: PARTIAL
+    evidence: 'P2/P4: references 按需由 SKILL.md 指引读取；无原生分层加载控制。'
+limitations:
+- disable_model_invocation 在模型层不被识别；manual 型技能需 description 措辞 fallback
+- skill.yaml 非原生格式，需 Adapter 转换为 SKILL.md frontmatter
+- 依赖声明不被运行时检测，校验须由 adapter-check 前移
+- WSL bash 启动器被拒（E_ACCESSDENIED），scripts 需使用 Git Bash 类解释器
+evidence_files:
+- work/probe/codex-p1.txt
+- work/probe/codex-p2.txt
+- work/probe/codex-p3.txt
+- work/probe/codex-p4.txt
